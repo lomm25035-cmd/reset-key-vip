@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width,initial-scale=1.0">
+
+<title>RESET KEY 👑</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Consolas;
+}
+
+body{
+
+background:#000;
+
+color:#00ffae;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+min-height:100vh;
+
+padding:15px;
+
+overflow:hidden;
+
+}
+
+/* RGB */
+
+body::before{
+
+content:"";
+
+position:fixed;
+
+inset:0;
+
+border:3px solid #00ffae;
+
+pointer-events:none;
+
+animation:rgb 5s linear infinite;
+
+border-radius:20px;
+
+box-shadow:
+0 0 20px #00ffae;
+
+}
+
+@keyframes rgb{
+
+0%{
+border-color:#ff0000;
+}
+
+20%{
+border-color:#ffff00;
+}
+
+40%{
+border-color:#00ff00;
+}
+
+60%{
+border-color:#00ffff;
+}
+
+80%{
+border-color:#ff00ff;
+}
+
+100%{
+border-color:#ff0000;
+}
+
+}
+
+/* BOX */
+
+.box{
+
+width:100%;
+
+max-width:420px;
+
+background:#050505;
+
+border:2px solid #00ffae;
+
+border-radius:26px;
+
+padding:22px;
+
+box-shadow:
+0 0 30px rgba(0,255,174,.25);
+
+}
+
+.logo{
+
+font-size:70px;
+
+text-align:center;
+
+margin-bottom:10px;
+
+}
+
+.title{
+
+font-size:30px;
+
+font-weight:bold;
+
+text-align:center;
+
+margin-bottom:20px;
+
+text-shadow:
+0 0 15px #00ffae;
+
+}
+
+input{
+
+width:100%;
+
+height:58px;
+
+background:#000;
+
+border:2px solid #00ffae;
+
+border-radius:16px;
+
+padding:14px;
+
+font-size:16px;
+
+color:#00ffae;
+
+outline:none;
+
+margin-bottom:16px;
+
+}
+
+button{
+
+width:100%;
+
+height:56px;
+
+border:none;
+
+border-radius:16px;
+
+background:#00ffae;
+
+color:#000;
+
+font-size:18px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+box-shadow:
+0 0 15px rgba(0,255,174,.4);
+
+}
+
+.info{
+
+margin-top:15px;
+
+font-size:13px;
+
+opacity:.8;
+
+text-align:center;
+
+line-height:1.5;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<div class="logo">
+♻️
+</div>
+
+<div class="title">
+RESET KEY
+</div>
+
+<input
+type="text"
+id="keyInput"
+placeholder="NHẬP KEY">
+
+<button onclick="resetKey()">
+
+RESET KEY
+
+</button>
+
+<div class="info">
+
+RESET SẼ:
+<br>
+
+• XÓA MÃ THIẾT BỊ
+<br>
+
+• OFFLINE KEY
+<br>
+
+• DÙNG ĐƯỢC THIẾT BỊ MỚI
+
+</div>
+
+</div>
+
+<script type="module">
+
+import {
+initializeApp
+}
+from
+"https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js";
+
+import {
+getDatabase,
+ref,
+get,
+update
+}
+from
+"https://www.gstatic.com/firebasejs/12.13.0/firebase-database.js";
+
+/* FIREBASE */
+
+const firebaseConfig = {
+
+apiKey:
+"AIzaSyCr0wIFMWwT93HpFzfEWGbN3oQPIl4qAGo",
+
+authDomain:
+"key-system-74f31.firebaseapp.com",
+
+databaseURL:
+"https://key-system-74f31-default-rtdb.firebaseio.com",
+
+projectId:
+"key-system-74f31",
+
+storageBucket:
+"key-system-74f31.firebasestorage.app",
+
+messagingSenderId:
+"681195648413",
+
+appId:
+"1:681195648413:web:9c7305cca620adafffeb74"
+
+};
+
+const app =
+initializeApp(firebaseConfig);
+
+const db =
+getDatabase(app);
+
+/* RESET */
+
+window.resetKey =
+async function(){
+
+const key =
+document.getElementById(
+"keyInput"
+).value.trim();
+
+if(!key){
+
+alert("NHẬP KEY");
+
+return;
+
+}
+
+const keyRef =
+ref(
+db,
+"keys/" + key
+);
+
+const snap =
+await get(keyRef);
+
+if(!snap.exists()){
+
+alert("KEY KHÔNG TỒN TẠI");
+
+return;
+
+}
+
+/* RESET */
+
+await update(
+keyRef,
+{
+
+device:"",
+
+online:false,
+
+status:"OFFLINE"
+
+}
+);
+
+alert(
+"RESET KEY THÀNH CÔNG"
+);
+
+}
+
+</script>
+
+</body>
+
+</html>
